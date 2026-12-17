@@ -1,5 +1,8 @@
 # GenTexLab — Benchmarking Generative Models for Text-to-Texture Synthesis
 
+[![CI](https://github.com/AdityaShekhawat0504/GenTexLab/actions/workflows/ci.yml/badge.svg)](https://github.com/AdityaShekhawat0504/GenTexLab/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 GenTexLab is a research-oriented framework for evaluating generative AI models for texture synthesis. It enables reproducible benchmarking of models such as Stable Diffusion using custom metrics designed for real-world 3D applications, including seamless tiling and frequency artifacts.
 
 
@@ -51,9 +54,9 @@ gentexlab/
 ├── evaluation/          # evaluation metrics
 ├── experiments/         # config schema, runner, recommendations
 ├── dashboard/           # Streamlit app
-├── results/             # generated artifacts and experiment outputs
+├── results/             # experiment outputs (gitignored, created on each run)
 ├── configs/             # sample experiment configurations
-└── report/              # generated markdown/PDF reports
+└── report/              # generated markdown/PDF report and its figures
 ```
 
 ## Quick Start
@@ -63,8 +66,12 @@ gentexlab/
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -e .                 # core: procedural baseline, metrics, reports
+pip install -e ".[diffusion]"    # + Stable Diffusion / SDXL (PyTorch, Diffusers)
+pip install -e ".[dashboard]"    # + Streamlit dashboard
 ```
+
+`requirements.txt` installs everything at once.
 
 2. Run a benchmark:
 
@@ -123,4 +130,9 @@ GenTexLab accepts JSON directly and YAML when `PyYAML` is installed.
 - Experiment identity is derived from config plus a timestamped run directory
 - Seeds are deterministic across model, prompt, and sample index
 - Metrics, recommendations, manifests, and summary artifacts are stored with each experiment
-- Report generation reads directly from structured experiment outputs
+- Report generation reads directly from structured experiment outputs and copies its example images into `report/figures/`
+- CI runs lint, the unit tests and a full procedural benchmark on every push
+
+## License
+
+MIT. See [LICENSE](LICENSE).
