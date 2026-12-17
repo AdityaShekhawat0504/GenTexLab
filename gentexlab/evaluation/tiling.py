@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Any
+
 from gentexlab.evaluation.base import Metric, MetricResult
 from gentexlab.image_utils import average, mean_rgb_difference
 

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Any
+
 from collections import defaultdict
 
 from gentexlab.evaluation.base import Metric, MetricResult

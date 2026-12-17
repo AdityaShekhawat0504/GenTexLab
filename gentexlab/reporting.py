@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import json
+import shutil
 import textwrap
 from pathlib import Path
 from typing import Any
@@ -19,11 +19,22 @@ def build_report_from_summary(summary_path: str | Path, output_dir: str | Path =
     markdown_path = output_path / "Benchmarking_Generative_Models_for_Text_to_Texture_Synthesis.md"
     pdf_path = output_path / "Benchmarking_Generative_Models_for_Text_to_Texture_Synthesis.pdf"
 
+    _copy_example_figures(metrics_rows, output_path / "figures")
     markdown = _render_markdown(summary, metrics_rows)
     markdown_path.write_text(markdown, encoding="utf-8")
     _write_visual_pdf(pdf_path, summary, metrics_rows)
 
     return {"markdown": str(markdown_path), "pdf": str(pdf_path)}
+
+
+def _copy_example_figures(metrics_rows: list[dict[str, Any]], figures_dir: Path) -> None:
+    """Copy the example images next to the report, so its links work outside results/."""
+    ensure_dir(figures_dir)
+    for row in _select_examples(metrics_rows).values():
+        for key in ("image_path", "tile_path"):
+            source = Path(row[key])
+            if source.exists():
+                shutil.copy2(source, figures_dir / source.name)
 
 
 def _render_markdown(summary: dict[str, Any], metrics_rows: list[dict[str, Any]]) -> str:
@@ -87,7 +98,7 @@ def _render_markdown(summary: dict[str, Any], metrics_rows: list[dict[str, Any]]
 
     lines.extend(["", "## Category Recommendations", ""])
     if recommendation_text:
-        for category, sentence in recommendation_text.items():
+        for sentence in recommendation_text.values():
             lines.append(f"- {sentence}")
     else:
         lines.append("No category recommendations available.")
@@ -109,8 +120,8 @@ def _render_markdown(summary: dict[str, Any], metrics_rows: list[dict[str, Any]]
     for category, row in grouped_examples.items():
         lines.append(f"### {category.title()}")
         lines.append(f"Prompt: `{row['prompt']}`")
-        lines.append(f"Texture:\n\n![{category} texture]({row['image_path']})")
-        lines.append(f"Tiled 2x2:\n\n![{category} tiled]({row['tile_path']})")
+        lines.append(f"Texture:\n\n![{category} texture](figures/{Path(row['image_path']).name})")
+        lines.append(f"Tiled 2x2:\n\n![{category} tiled](figures/{Path(row['tile_path']).name})")
         lines.append("")
 
     lines.extend(
