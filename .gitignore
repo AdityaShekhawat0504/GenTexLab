@@ -20,9 +20,9 @@ venv/
 # Streamlit
 .streamlit/
 
-# Model weights & caches
-cache/
-models/
+# Model weights & caches (root only; gentexlab/models/ is source code)
+/cache/
+/models/
 *.ckpt
 *.safetensors
 
@@ -32,3 +32,7 @@ results/*
 
 # Logs
 *.log
+# Packaging
+*.egg-info/
+build/
+dist/
