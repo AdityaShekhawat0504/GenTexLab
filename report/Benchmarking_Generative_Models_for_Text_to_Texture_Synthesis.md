@@ -63,28 +63,28 @@ The analyzed run id is `20260429-130504-real-diffusion-run` and produced `9` art
 Prompt: `seamless wood texture, PBR, high detail, 4k, seamless texture, PBR material`
 Texture:
 
-![wood texture](results/experiments/20260429-130504-real-diffusion-run/images/stable-diffusion-wood-000-00.png)
+![wood texture](figures/stable-diffusion-wood-000-00.png)
 Tiled 2x2:
 
-![wood tiled](results/experiments/20260429-130504-real-diffusion-run/tiles/stable-diffusion-wood-000-00-tile2x2.png)
+![wood tiled](figures/stable-diffusion-wood-000-00-tile2x2.png)
 
 ### Metal
 Prompt: `seamless metal surface, industrial, roughness variation, seamless texture, PBR material, high detail`
 Texture:
 
-![metal texture](results/experiments/20260429-130504-real-diffusion-run/images/stable-diffusion-metal-001-00.png)
+![metal texture](figures/stable-diffusion-metal-001-00.png)
 Tiled 2x2:
 
-![metal tiled](results/experiments/20260429-130504-real-diffusion-run/tiles/stable-diffusion-metal-001-00-tile2x2.png)
+![metal tiled](figures/stable-diffusion-metal-001-00-tile2x2.png)
 
 ### Stone
 Prompt: `seamless stone texture, natural, high detail, seamless texture, PBR material`
 Texture:
 
-![stone texture](results/experiments/20260429-130504-real-diffusion-run/images/stable-diffusion-stone-002-01.png)
+![stone texture](figures/stable-diffusion-stone-002-01.png)
 Tiled 2x2:
 
-![stone tiled](results/experiments/20260429-130504-real-diffusion-run/tiles/stable-diffusion-stone-002-01-tile2x2.png)
+![stone tiled](figures/stable-diffusion-stone-002-01-tile2x2.png)
 
 ## Analysis
 
