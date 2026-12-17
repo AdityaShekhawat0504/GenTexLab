@@ -6,7 +6,20 @@
 GenTexLab is a research-oriented framework for evaluating generative AI models for texture synthesis. It enables reproducible benchmarking of models such as Stable Diffusion using custom metrics designed for real-world 3D applications, including seamless tiling and frequency artifacts.
 
 
-## Example Results
+## Results
+
+One Stable Diffusion run (`20260429-130504-real-diffusion-run`): 3 materials × 3 samples at 512×512. All scores are 0–1, higher is better. Full write-up with every metric and the tiled previews: [report](report/Benchmarking_Generative_Models_for_Text_to_Texture_Synthesis.md) ([PDF](report/Benchmarking_Generative_Models_for_Text_to_Texture_Synthesis.pdf)).
+
+| Material | Composite | CLIP | Seam | Tiling | FFT | Stability |
+|---|---|---|---|---|---|---|
+| Wood | **0.663** | 0.326 | 0.919 | 0.885 | 0.548 | 0.870 |
+| Stone | 0.615 | 0.302 | 0.829 | 0.780 | 0.730 | 0.736 |
+| Metal | 0.587 | 0.267 | 0.804 | 0.748 | 0.684 | 0.745 |
+| **Overall** | 0.622 | 0.298 | 0.851 | 0.804 | 0.654 | 0.784 |
+
+This is a single model on a small sample, so it shows how the benchmark works rather than ranking models.
+
+## Example Outputs
 
 ### Wood Texture
 
@@ -48,15 +61,18 @@ GenTexLab is a research-oriented framework for evaluating generative AI models f
 ## Repository Layout
 
 ```text
-gentexlab/
+gentexlab/               # the Python package
 ├── models/              # model adapters and inference backends
 ├── prompts/             # structured prompt templates and category logic
-├── evaluation/          # evaluation metrics
+├── evaluation/          # seam, tiling, FFT, CLIP and stability metrics
 ├── experiments/         # config schema, runner, recommendations
-├── dashboard/           # Streamlit app
-├── results/             # experiment outputs (gitignored, created on each run)
-├── configs/             # sample experiment configurations
-└── report/              # generated markdown/PDF report and its figures
+├── cli.py               # `run` and `report` commands
+└── reporting.py         # markdown/PDF report builder
+dashboard/               # Streamlit app
+configs/                 # sample experiment configurations
+report/                  # generated report and its figures
+tests/                   # unit tests
+results/                 # experiment outputs (gitignored, created on each run)
 ```
 
 ## Quick Start
